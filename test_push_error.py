@@ -45,8 +45,9 @@ def main():
 
     for event in resp:
         print(f"STREAM: {event}")
-        if "error" in event:
-            raise RuntimeError(f"Push failed: {event['error']}")
+        error_detail = event.get("errorDetail", {}).get("message")
+        if error_detail:
+            raise RuntimeError(f"Push failed: {error_detail}")
 
     print("\nPush completed without error.")
 

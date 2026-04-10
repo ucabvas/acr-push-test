@@ -33,6 +33,7 @@ Reproduce and prove that docker-py's `push()` silently swallows registry errors 
 ```python
 resp = client.images.push(repo, tag=tag, stream=True, decode=True)
 for event in resp:
-    if 'error' in event:
-        raise RuntimeError(f"Push failed: {event['error']}")
+    error_detail = event.get("errorDetail", {}).get("message")
+    if error_detail:
+        raise RuntimeError(f"Push failed: {error_detail}")
 ```
